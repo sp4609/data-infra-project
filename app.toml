@@ -10,16 +10,14 @@
 # =============================================================================
 
 # What people see at the top of your app
-title       = "NYC heat complaints, this week"
-description = "Ask about heat and hot water complaints made to NYC 311 in the last 7 days."
+title = "Population Growth Explorer"
+description = "Explore annual population growth rates from World Bank data for 2015–2023."
 
-# Three to five questions your app answers well. They show up as buttons.
-# Tip: start with the findings from docs/findings.md.
 examples = [
-  "Which borough had the most heat complaints this week?",
-  "What share of complaints came from the Bronx?",
-  "Which five ZIP codes were hardest hit?",
-  "How many complaints came in each day, citywide?",
+  "What was China's annual population growth rate each year from 2015 to 2023?",
+  "How many records reported negative population growth in 2023?",
+  "Which five entries had the largest increase in annual population growth rate between 2015 and 2023, in percentage points?",
+  "How did the unweighted average of reported population growth rates change from 2015 to 2023?"
 ]
 
 # The AI model. Free-tier Gemini models as of November 2026 (Google changes limits often):
