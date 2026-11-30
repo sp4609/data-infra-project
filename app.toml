@@ -1,0 +1,37 @@
+# =============================================================================
+#  app.toml · YOUR APP SETTINGS
+#  This is the only app file you edit. app.py reads it and does the rest.
+#  Same rules as project.toml: text in "quotes", lists in [brackets], # for notes.
+#
+#  The app also reads two files you already have:
+#   - project.toml               to know which tables your pipeline publishes
+#   - docs/data_dictionary.md    to know what every column means
+#  A clearer data dictionary means better answers. That's the whole lesson.
+# =============================================================================
+
+# What people see at the top of your app
+title = "Population Growth Explorer"
+description = "Explore annual population growth rates from World Bank data for 2015–2023."
+
+examples = [
+  "What was China's annual population growth rate each year from 2015 to 2023?",
+  "How many records reported negative population growth in 2023?",
+  "Which five entries had the largest increase in annual population growth rate between 2015 and 2023, in percentage points?",
+  "How did the unweighted average of reported population growth rates change from 2015 to 2023?"
+]
+
+# The AI model. Free-tier Gemini models as of November 2026 (Google changes limits often):
+#   "gemini-3.5-flash-lite"  roughly 15 questions a minute, a few hundred a day (default)
+#   "gemini-3.8-flash"       smarter, but only a handful a minute and about 20 a day
+# If a model stops working, the app tries the next one in this list.
+models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"]
+
+# Guardrail: the most rows any answer can return
+max_rows = 200
+
+# Optional: extra instructions for the AI, in plain English.
+# Use this to fix answers that came out wrong in your evaluation.
+# Example: "Borough names are stored in capitals, like 'BRONX'."
+extra_instructions = """
+Borough names are stored in capital letters, like 'BRONX' and 'STATEN ISLAND'.
+"""
