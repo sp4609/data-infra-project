@@ -21,9 +21,9 @@ GitHub Actions run #18 published all three tables to MotherDuck under `course.ma
 |---|---|---|---|---|---|---|
 | 1 | From finding 1 | What was China's annual population growth rate each year from 2015 to 2023? | The app summarized the decline and listed rates for 2015, 2020, 2022, and 2023. | Yes | Weak | The SQL returned all nine years, but the written answer listed only four and missed the increase from 0.5731% in 2016 to 0.6052% in 2017. |
 | 2 | From finding 2 | How many records reported negative population growth in 2023? | The app reported 39 records. | Yes | Good | The SQL selected the precomputed negative-growth count for 2023, and the written answer matched the returned value of 39. |
-| 3 | From finding 3 | | | | | |
-| 4 | A harder one: needs two tables, a date range, or a comparison | | | | | |
-| 5 | One your data CAN'T answer: it should say so, not guess | | | | | |
+| 3 | From finding 3 | Which five entries had the largest increase in annual population growth rate between 2015 and 2023, in percentage points? | Syrian Arab Republic (9.197), South Sudan (5.250), Singapore (3.672), Andorra (3.576), and Lithuania (2.295), all in percentage points. | Yes | Good | The SQL sorted the change table by `change_pp` in descending order and returned the top five. The answer reported all five in order and used percentage points. |
+| 4 | A harder comparison | How did the share of reporting countries with negative population growth change from 2015 to 2023, in percentage points? | The share increased by about 0.46 percentage points. | Yes | Good | The query compared the two years using each year's reporting count as the denominator. The answer correctly rounded the returned change of 0.4608 percentage points. |
+| 5 | Regional comparison | In 2023, what was the average annual population growth rate in South Asia and in East Asia & Pacific, and what was the difference between the two averages in percentage points? | South Asia averaged about 0.41%, East Asia & Pacific averaged about 0.69%, and the difference was about 0.28 percentage points. | Yes | Good | The SQL averaged the 2023 growth rates by region. The written answer matched the returned values of 0.4069%, 0.6857%, and a difference of 0.2788 percentage points. |
 
 **Verdict guide**
 
