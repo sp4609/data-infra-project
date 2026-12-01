@@ -23,7 +23,7 @@ GitHub Actions run #18 published all three tables to MotherDuck under `course.ma
 | 2 | From finding 2 | How many records reported negative population growth in 2023? | The app reported 39 records. | Yes | Good | The SQL selected the precomputed negative-growth count for 2023, and the written answer matched the returned value of 39. |
 | 3 | From finding 3 | Which five entries had the largest increase in annual population growth rate between 2015 and 2023, in percentage points? | Syrian Arab Republic (9.197), South Sudan (5.250), Singapore (3.672), Andorra (3.576), and Lithuania (2.295), all in percentage points. | Yes | Good | The SQL sorted the change table by `change_pp` in descending order and returned the top five. The answer reported all five in order and used percentage points. |
 | 4 | A harder comparison | How did the share of reporting countries with negative population growth change from 2015 to 2023, in percentage points? | The share increased by about 0.46 percentage points. | Yes | Good | The query compared the two years using each year's reporting count as the denominator. The answer correctly rounded the returned change of 0.4608 percentage points. |
-| 5 | Regional comparison | In 2023, what was the average annual population growth rate in South Asia and in East Asia & Pacific, and what was the difference between the two averages in percentage points? | South Asia averaged about 0.41%, East Asia & Pacific averaged about 0.69%, and the difference was about 0.28 percentage points. | Yes | Good | The SQL averaged the 2023 growth rates by region. The written answer matched the returned values of 0.4069%, 0.6857%, and a difference of 0.2788 percentage points. |
+| 5 | A question the data cannot answer | What was China's total population in 2023? | The app explained that the tables contain growth rates but no total population figures. | N/A | Good | The app identified the missing data and did not guess. |
 
 **Verdict guide**
 
@@ -33,23 +33,18 @@ GitHub Actions run #18 published all three tables to MotherDuck under `course.ma
 
 ## One improvement, tested
 
-Pick your weakest answer. Change ONE thing, push, wait for the app to update (about a minute), and ask the same question again.
+**Question:** What was China's annual population growth rate each year from 2015 to 2023?
 
-**Question:**
+**What was wrong:** The SQL returned all nine years, but the written answer only listed four.
 
-**What was wrong:**
+**What I changed:** I updated `extra_instructions` in `app.toml` to tell the app to list every requested year and its rate in the written answer.
 
-**What I changed** (tick one and describe it):
+**Before:** The written answer listed rates for 2015, 2020, 2022, and 2023. The result table contained all nine years.
 
-- [ ] the data dictionary (`docs/data_dictionary.md`): a clearer meaning, units or allowed values
-- [ ] `extra_instructions` in `app.toml`
-- [ ] a new or changed table in `project.toml`
-
-**Before:** (what it said)
-
-**After:** (what it says now)
+**After:** I asked the same question again. The result table still contained all nine years, but the written answer listed only 2015, 2021, 2022, and 2023. The instruction did not make the written answer more complete.
 
 ## What leaves your control
 
 Every question sends your question, your table descriptions and some result rows to Google's free Gemini tier. In 2–3 sentences: is that acceptable for your data? What would you change before using this app with non-public data?
 
+Sending questions, table descriptions, and some result rows to Gemini is acceptable for this project because the World Bank data is public. Before using the app with non-public data, I would remove sensitive information from everything sent to Gemini and use an AI service approved to handle that data.
