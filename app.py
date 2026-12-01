@@ -79,11 +79,15 @@ def describe_tables():
     """Column names and types, read live from MotherDuck."""
     out = {}
     for t in TABLES:
+        stage = "connect"
         try:
-            cols = database().sql(f"DESCRIBE {DATABASE}.main.{t}").fetchall()
+            conn = database()
+            stage = "describe"
+            cols = conn.sql(f"DESCRIBE {DATABASE}.main.{t}").fetchall()
             out[t] = [(c[0], c[1]) for c in cols]
-        except Exception:
-            out[t] = None          # in project.toml but not on MotherDuck yet
+        except Exception as e:
+            print(f"MotherDuck {stage} failed for {t}: {type(e).__name__}", flush=True)
+            out[t] = None
     return out
 
 
