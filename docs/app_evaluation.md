@@ -13,7 +13,7 @@ Open "How this answer was made" every time: read the SQL and the rows, not just 
 
 ## Deployment status
 
-GitHub Actions run #18 published all three tables to MotherDuck under `course.main`. In MotherDuck, I verified that `population_growth` contains 1,953 rows and that `DESCRIBE` returns all six columns. The deployed Streamlit app still reports that it cannot find the tables. The five-question evaluation and the before-and-after test are pending.
+I resolved the MotherDuck connection issue by pinning DuckDB to version 1.5.6. The deployed Streamlit app now reads all three MotherDuck tables. I tested the first question about China’s annual population growth from 2015 to 2023 and verified that the app displayed an answer, the generated SQL, and all nine result rows.
 
 ## The five questions
 
