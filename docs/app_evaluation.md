@@ -7,13 +7,13 @@ so you can tell whether the app got it right.
 Open "How this answer was made" every time: read the SQL and the rows, not just the sentence.
 -->
 
-**App URL:** https://____________.streamlit.app
+**App URL:** https://data-infra-project-nebf66ysfem3elyrcvaz7v.streamlit.app
 
 **Tables the app uses:** (from project.toml)
 
 ## Deployment status
 
-I resolved the MotherDuck connection issue by pinning DuckDB to version 1.5.6. The deployed Streamlit app now reads all three MotherDuck tables. I tested the first question about China’s annual population growth from 2015 to 2023 and verified that the app displayed an answer, the generated SQL, and all nine result rows.
+GitHub Actions run #18 published all three tables to MotherDuck under `course.main`. I fixed the Streamlit connection issue by pinning DuckDB to version 1.5.6. The deployed app now reads all three tables. I tested the first question about China's annual population growth from 2015 to 2023 and confirmed that the app displayed an answer, the generated SQL, and all nine result rows.
 
 ## The five questions
 
