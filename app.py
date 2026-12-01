@@ -77,7 +77,10 @@ def database():
 @st.cache_data(ttl=600)
 def describe_tables():
     """Column names and types, read live from MotherDuck."""
-    out = {}
+            token = secret("MOTHERDUCK_TOKEN")
+            detail = str(e).replace(token, "[redacted]") if token else str(e)
+            print(f"MotherDuck error detail: {detail}", flush=True)
+out = {}
     for t in TABLES:
         stage = "connect"
         try:
