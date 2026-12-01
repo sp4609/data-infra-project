@@ -77,10 +77,7 @@ def database():
 @st.cache_data(ttl=600)
 def describe_tables():
     """Column names and types, read live from MotherDuck."""
-            token = secret("MOTHERDUCK_TOKEN")
-            detail = str(e).replace(token, "[redacted]") if token else str(e)
-            print(f"MotherDuck error detail: {detail}", flush=True)
-out = {}
+    out = {}
     for t in TABLES:
         stage = "connect"
         try:
@@ -89,7 +86,9 @@ out = {}
             cols = conn.sql(f"DESCRIBE {DATABASE}.main.{t}").fetchall()
             out[t] = [(c[0], c[1]) for c in cols]
         except Exception as e:
-            print(f"MotherDuck {stage} failed for {t}: {type(e).__name__}", flush=True)
+            token = secret("MOTHERDUCK_TOKEN")
+            detail = str(e).replace(token, "[redacted]") if token else str(e)
+            print(f"MotherDuck {stage} failed: {type(e).__name__}: {detail}", flush=True)
             out[t] = None
     return out
 
