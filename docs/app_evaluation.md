@@ -11,6 +11,10 @@ Open "How this answer was made" every time: read the SQL and the rows, not just 
 
 **Tables the app uses:** (from project.toml)
 
+## Deployment status
+
+GitHub Actions run #18 published all three tables to MotherDuck under `course.main`. In MotherDuck, I verified that `population_growth` contains 1,953 rows and that `DESCRIBE` returns all six columns. The deployed Streamlit app still reports that it cannot find the tables. The five-question evaluation and the before-and-after test are pending.
+
 ## The five questions
 
 | # | Kind | Question you asked | What the app said | SQL right? (yes / partly / no) | Verdict (good / weak / wrong) | Why |
