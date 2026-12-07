@@ -48,3 +48,12 @@ GitHub Actions run #18 published all three tables to MotherDuck under `course.ma
 Every question sends your question, your table descriptions and some result rows to Google's free Gemini tier. In 2–3 sentences: is that acceptable for your data? What would you change before using this app with non-public data?
 
 Sending questions, table descriptions, and some result rows to Gemini is acceptable for this project because the World Bank data is public. Before using the app with non-public data, I would remove sensitive information from everything sent to Gemini and use an AI service approved to handle that data.
+## Final deployment retest
+
+**Question:** Which five countries or economies had the largest increase in annual population growth rate between 2015 and the latest available year, in percentage points?
+
+**Before:** The comparison table used 2023 as a fixed endpoint.
+
+**Change:** The pipeline now selects the latest year with reported data and includes that year in the comparison table.
+
+**Result:** The deployed app used 2025 and returned five rows. The written answer matched the table: Syrian Arab Republic (8.047), Ukraine (3.324), Andorra (3.315), Central African Republic (3.235), and South Sudan (3.175), all in percentage points. The app corrected its initial SQL on retry and displayed the successful query and result rows.
