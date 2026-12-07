@@ -11,13 +11,13 @@
 
 # What people see at the top of your app
 title = "Population Growth Explorer"
-description = "Explore annual population growth rates from World Bank data for 2015–2023."
+description = "Explore annual population growth rates from World Bank data for 2015 onward."
 
 examples = [
-  "What was China's annual population growth rate each year from 2015 to 2023?",
-  "How many records reported negative population growth in 2023?",
-  "Which five entries had the largest increase in annual population growth rate between 2015 and 2023, in percentage points?",
-  "How did the unweighted average of reported population growth rates change from 2015 to 2023?"
+  "What was China's annual population growth rate each year from 2015 to the latest available year?",
+  "How many records reported negative population growth in the latest available year?",
+  "Which five entries had the largest increase in annual population growth rate between 2015 and the latest available year, in percentage points?",
+  "How did the unweighted average of reported population growth rates change from 2015 to the latest available year?"
 ]
 
 # The AI model. Free-tier Gemini models as of November 2026 (Google changes limits often):

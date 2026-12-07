@@ -134,7 +134,7 @@ def extract_worldbank(src):
             time.sleep(0.5)
 
     rows = pages(f"{base}/country/all/indicator/{src['indicator']}",
-                 {"date": src.get("years", "2015:2023"), "per_page": 1000})
+                 {"date": src.get("years", "2015:2023").replace(":current", ":" + str(datetime.now(timezone.utc).year)), "per_page": 1000})
     data = flatten(rows).rename(columns={"countryiso3code": "country_code", "country_value": "country",
                                          "date": "year", "value": "value"})
     data = data[["country_code", "country", "year", "value"]]

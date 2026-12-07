@@ -4,7 +4,7 @@ name = "population_growth"
 [source]
 type = "worldbank"
 indicator = "SP.POP.GROW"
-years = "2015:2023"
+years = "2015:current"
 
 [[checks]]
 name = "at least 75% of growth rates are present"
@@ -34,30 +34,30 @@ FROM (
 """
 
 [[checks]]
-name = "reported growth rates are finite"
+name = "reported growth rates are finite and plausible"
 why = "Non-finite growth rates could invalidate averages and charts."
 sql = """
 SELECT count(*)
 FROM raw
-WHERE value IS NOT NULL AND NOT isfinite(value)
+WHERE value IS NOT NULL AND (NOT isfinite(value) OR value NOT BETWEEN -100 AND 100)
 """
 
 [[checks]]
-name = "years are within 2015–2023"
+name = "years are within the requested period"
 why = "Years outside the requested window could distort the comparison with the urban population data."
 sql = """
 SELECT count(*)
 FROM raw
-WHERE year NOT BETWEEN 2015 AND 2023
+WHERE year NOT BETWEEN 2015 AND year(current_date)
 """
 
 [[checks]]
-name = "growth data is available for 2023"
-why = "Without a 2023 observation, the table would miss the final year of the comparison."
+name = "latest reported year is within two years"
+why = "A two-year window allows for annual publication lag and flags stale data."
 sql = """
 SELECT CASE WHEN count(*) > 0 THEN 0 ELSE 1 END
 FROM raw
-WHERE year = 2023 AND value IS NOT NULL
+WHERE year >= year(current_date) - 2 AND value IS NOT NULL
 """
 
 [[tables]]
@@ -87,13 +87,14 @@ sql = """
 WITH endpoints AS (
     SELECT country_code, country, region,
            max(population_growth_pct) FILTER (WHERE year = 2015) AS growth_2015_pct,
-           max(population_growth_pct) FILTER (WHERE year = 2023) AS growth_2023_pct
+           max(population_growth_pct) FILTER (WHERE year = (SELECT max(year) FROM population_growth WHERE population_growth_pct IS NOT NULL)) AS growth_latest_pct
     FROM population_growth
     GROUP BY country_code, country, region
 )
-SELECT country_code, country, region, growth_2015_pct, growth_2023_pct,
-       round(growth_2023_pct - growth_2015_pct, 3) AS change_pp
+SELECT country_code, country, region, growth_2015_pct, growth_latest_pct,
+       (SELECT max(year) FROM population_growth WHERE population_growth_pct IS NOT NULL) AS latest_year,
+       round(growth_latest_pct - growth_2015_pct, 3) AS change_pp
 FROM endpoints
-WHERE growth_2015_pct IS NOT NULL AND growth_2023_pct IS NOT NULL
+WHERE growth_2015_pct IS NOT NULL AND growth_latest_pct IS NOT NULL
 ORDER BY change_pp DESC, country_code
 """
